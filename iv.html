@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>კოპალა — ქართული მითი (IV კლასი)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Georgian for clean, child-friendly Georgian typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Georgian"', 'sans-serif'],
+                    },
+                    colors: {
+                        parchment: '#FAF6EE',
+                        parchmentDark: '#F0E6D2',
+                        emeraldDeep: '#1B5E4B',
+                        emeraldLight: '#E6F2EE',
+                        amberWarm: '#D97706',
+                        amberSoft: '#FEF3C7',
+                        terracotta: '#C2410C',
+                        inkDark: '#1E293B'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Georgian', sans-serif;
+            background-color: #FAF6EE;
+            color: #1E293B;
+            background-image: radial-gradient(#E5DEC9 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Interactive Vocabulary Word Styling */
+        .vocab-word {
+            background-color: #FEF3C7;
+            color: #B45309;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 6px;
+            border-bottom: 2px dashed #D97706;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .vocab-word:hover, .vocab-word:focus {
+            background-color: #FDE68A;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+        }
+
+        .vocab-word.active-word {
+            background-color: #D97706;
+            color: #FFFFFF;
+            border-bottom-color: #92400E;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+        }
+
+        /* Floating Word Popover Animation */
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(6px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .vocab-popover-anim {
+            animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Smooth Fade Animation for Tabs */
+        .tab-content {
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6EE;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Header Section -->
+    <header class="bg-emeraldDeep text-white shadow-lg sticky top-0 z-30 border-b-4 border-amber-500">
+        <div class="max-w-5xl mx-auto px-4 py-4 sm:py-5 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 text-center md:text-left">
+                <!-- Decorative Mountain/Shield SVG Icon -->
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center shrink-0 shadow-inner">
+                    <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 20l6.5-11 4.5 7 3.5-5L21 20H3z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v2m0 0l-1.5 1.5M12 6l1.5 1.5" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider bg-amber-500 text-emerald-950 px-2.5 py-0.5 rounded-full mb-1">
+                        IV კლასი • თავი: „ძველი ამბები“
+                    </span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                        კოპალა — ქართული მითი
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex flex-wrap justify-center gap-2 w-full md:w-auto" aria-label="გაკვეთილის სექციები">
+                <button onclick="switchTab('text')" id="tab-btn-text"
+                    class="tab-btn flex-1 md:flex-none px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 bg-amber-400 text-emerald-950 shadow-md">
+                    <span>📖</span>
+                    <span>ტექსტი და ლექსიკონი</span>
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-btn-quiz"
+                    class="tab-btn flex-1 md:flex-none px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 bg-emerald-800/70 text-emerald-100 hover:bg-emerald-700">
+                    <span>🧠</span>
+                    <span>გაგება-გააზრება</span>
+                </button>
+                <button onclick="switchTab('sort')" id="tab-btn-sort"
+                    class="tab-btn flex-1 md:flex-none px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 bg-emerald-800/70 text-emerald-100 hover:bg-emerald-700">
+                    <span>⚖️</span>
+                    <span>მითი თუ ზღაპარი?</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: READING & VOCABULARY (ტექსტი და ლექსიკონი)         -->
+        <!-- ========================================================= -->
+        <section id="section-text" class="tab-content space-y-6">
+            
+            <!-- Classroom Control Bar (Font Size Adjuster & Helper Tip) -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 text-sm sm:text-base text-slate-700">
+                    <span class="text-xl">💡</span>
+                    <span>დააწკაპუნე <strong class="text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">გაფერადებულ სიტყვებზე</strong> ტექსტში, რომ გაიგო მათი მნიშვნელობა!</span>
+                </div>
+                
+                <!-- Font Size Controls for Smartboard / Projector -->
+                <div class="flex items-center gap-2 bg-parchment px-3 py-1.5 rounded-xl border border-amber-200 shrink-0">
+                    <span class="text-xs font-bold text-slate-600 uppercase">შრიფტი:</span>
+                    <button onclick="changeFontSize(-1)" aria-label="შრიფტის შემცირება"
+                        class="w-9 h-9 rounded-lg bg-white hover:bg-amber-100 text-emeraldDeep font-extrabold text-lg border border-slate-200 shadow-sm active:scale-95 transition">
+                        ა-
+                    </button>
+                    <button onclick="changeFontSize(1)" aria-label="შრიფტის გაზრდა"
+                        class="w-9 h-9 rounded-lg bg-white hover:bg-amber-100 text-emeraldDeep font-extrabold text-lg border border-slate-200 shadow-sm active:scale-95 transition">
+                        ა+
+                    </button>
+                </div>
+            </div>
+
+            <!-- Floating Popover Tooltip directly attached near the clicked word -->
+            <div id="floating-vocab-popover" role="dialog" aria-live="polite"
+                class="hidden fixed z-50 w-72 sm:w-80 bg-emeraldDeep text-white rounded-2xl p-4 shadow-2xl border-2 border-amber-400 vocab-popover-anim">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg bg-amber-400 text-emerald-950 w-7 h-7 rounded-lg flex items-center justify-center font-extrabold shrink-0">📖</span>
+                        <h4 id="popover-word-title" class="font-extrabold text-amber-300 text-base sm:text-lg leading-tight"></h4>
+                    </div>
+                    <button type="button" onclick="closeVocabPopover()" aria-label="დახურვა"
+                        class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-sm flex items-center justify-center shrink-0 transition">
+                        ✕
+                    </button>
+                </div>
+                <p id="popover-word-meaning" class="text-sm sm:text-base text-emerald-50 leading-snug pl-9"></p>
+                <!-- Pointer Arrow -->
+                <div id="popover-arrow" class="w-3.5 h-3.5 bg-emeraldDeep border-l-2 border-t-2 border-amber-400 rotate-45 absolute -top-2 left-6"></div>
+            </div>
+
+            <!-- Story Text Card -->
+            <article class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-amber-100 relative overflow-hidden">
+                <!-- Decorative corner ribbon -->
+                <div class="absolute top-0 right-0 w-24 h-24 bg-emeraldLight rounded-bl-full -z-0 opacity-60"></div>
+
+                <div class="text-center mb-8 relative z-10">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-emeraldDeep mb-2">კოპალა</h2>
+                    <span class="inline-block px-4 py-1 rounded-full bg-emeraldLight text-emeraldDeep font-bold text-base sm:text-lg border border-emerald-200">
+                        მითი
+                    </span>
+                </div>
+
+                <!-- Story Paragraphs -->
+                <div id="story-text-container" class="space-y-5 text-slate-800 leading-relaxed sm:leading-loose text-lg transition-all duration-200 relative z-10">
+                    <p class="indent-6">
+                        ფშავ-ხევსურთა დამხმარე გმირს კოპალა ერქვა. იგი არა მარტო ძლიერებით, არამედ გარეგნული მშვენიერებითაც გამოირჩეოდა. მშვიდობიან დროს ნადირობდა და ბურთაობდა. განსაცდელისას კი უშიშარი, მხართეთრი კოპალა თავს არ ზოგავდა და დევებს 
+                        <button type="button" onclick="showWordPopover(this, 'მუსრს ავლებდა', 'ანადგურებდა, ამარცხებდა')" class="vocab-word">მუსრს ავლებდა</button>. 
+                        ერთხელ, როცა შინ არავინ ჰყავდა, პატარა კოპალა დაიჭირეს დევებმა და თავისთან წაიყვანეს. აწვალებდნენ, ამუშავებდნენ, ისეთ საქმეს აკეთებინებდნენ, რაც არ შეეძლო. საჭმელსაც ისეთს აძლევდნენ, ადამიანებისთვის რომ არ ვარგოდა. გაპარვას ვერ ახერხებდა, რადგან პატარა იყო და გზა არ იცოდა. ცოტა რომ მოიზარდა, გაიპარა და ბერებთან მივიდა. იფიქრა, ბერებთან ვილოცებ, 
+                        <button type="button" onclick="showWordPopover(this, 'დამბადებელს', 'ღმერთი, სამყაროს შემქმნელი')" class="vocab-word">დამბადებელს</button> 
+                        ძალას ვთხოვ და დევებს ამოვწყვეტო. ბერებმა კარგად მიიღეს. კოპალამაც ილოცა და 
+                        <button type="button" onclick="showWordPopover(this, 'დამბადებელმა', 'ღმერთი, სამყაროს შემქმნელი')" class="vocab-word">დამბადებელმა</button> 
+                        შეუსრულა თხოვნა: იმდენი ძალა მისცა, რომ დევებს მორეოდა.
+                    </p>
+
+                    <p class="indent-6">
+                        მაშინ დევები ციხეთგორს ცხოვრობდნენ. ერთი ხელმწიფე ჰყავდათ. მათი 
+                        <button type="button" onclick="showWordPopover(this, 'ფალავნები', 'ძლიერი მებრძოლები, გოლიათები')" class="vocab-word">ფალავნები</button> 
+                        იყვნენ: მუსა, ბელელა და ავთანდილი. ხელმწიფე ციხეთგორს იჯდა და იქიდან იძლეოდა ბრძანებებს. ძალმოცემული კოპალა მივიდა ციხეთგორს, დევებს უთხრა: წადით აქედან, ეს ადგილი დამიცალეთ, მე უნდა დავბინავდეო. დევებს გაუკვირდათ მისგან ეს ნათქვამი: ეს ვინ არის, ასე გულდიდად რომ გველაპარაკებაო? ეს 
+                        <button type="button" onclick="showWordPopover(this, 'ბუკუნა (მწერი)', 'პატარა, უმნიშვნელო არსება')" class="vocab-word">ბუკუნა (მწერი)</button> 
+                        ჩვენ რას დაგვაკლებსო. კოპალამ გაუმეორა: თუ არ წახვალთ, ძალით გაგრეკავთო.
+                    </p>
+
+                    <p class="indent-6">
+                        დევებმა ძალის გამოსაცდელად რკინის 
+                        <button type="button" onclick="showWordPopover(this, 'კუნძი', 'ხის მოჭრილი მსხვილი ნაწილი (აქ: რკინის მძიმე ნაჭერი)')" class="vocab-word">კუნძი</button> 
+                        დაუდეს წინ, ცული მისცეს და უთხრეს: თუ ეგეთი ძალის პატრონი ხარ, რომ ჩვენ აყრას აპირებ, აბა, ეს 
+                        <button type="button" onclick="showWordPopover(this, 'კუნძი', 'ხის მოჭრილი მსხვილი ნაწილი (აქ: რკინის მძიმე ნაჭერი)')" class="vocab-word">კუნძი</button> 
+                        გააპეო. კოპალამ დაჰკრა ცული და 
+                        <button type="button" onclick="showWordPopover(this, 'კუნძი', 'ხის მოჭრილი მსხვილი ნაწილი (აქ: რკინის მძიმე ნაჭერი)')" class="vocab-word">კუნძი</button> 
+                        ორად გააპო. დევებს გაუკვირდათ, შეშინდათ კიდეც: ეს ვინ არის, ასეთი ღონიერიო? მერე უთხრეს: 
+                        <button type="button" onclick="showWordPopover(this, 'ირემთკალოდან', 'ადგილი ხევში')" class="vocab-word">ირემთკალოდან</button> 
+                        ციხეთგორისკენ ქვები გავისროლოთ, ვინც შორს გასწვრის, ციხეთგორიც მას დარჩესო.
+                    </p>
+
+                    <p class="indent-6">
+                        დაეთანხმა კოპალა. დევებმა დაიბარეს 
+                        <button type="button" onclick="showWordPopover(this, 'ფალავნები', 'ძლიერი მებრძოლები, გოლიათები')" class="vocab-word">ფალავნები</button>: 
+                        ბელელა, მუსა და ავთანდილი. სხვა დევებიც აქ იყვნენ. დანიშნეს დღე, როდესაც უნდა შეყრილიყვნენ 
+                        <button type="button" onclick="showWordPopover(this, 'ირემთკალოზე', 'ადგილი ხევში')" class="vocab-word">ირემთკალოზე</button> 
+                        ქვების სასროლად. დანიშნულ დღეს ყველამ მოიყარა თავი.
+                    </p>
+
+                    <p class="indent-6">
+                        <button type="button" onclick="showWordPopover(this, 'ირემთკალო', 'ადგილი ხევში')" class="vocab-word">ირემთკალო</button> 
+                        ისევ არის 
+                        <button type="button" onclick="showWordPopover(this, 'სიპებით', 'მაგარი, გლუვი ზედაპირის მქონე ქვები')" class="vocab-word">სიპებით</button> 
+                        დაზღვავებული ადგილი. კოპალამ და დევებმა 
+                        <button type="button" onclick="showWordPopover(this, 'სიპები', 'მაგარი, გლუვი ზედაპირის მქონე ქვები')" class="vocab-word">სიპები</button> 
+                        დააწყვეს იმ ადგილზე, საიდანაც ქვები უნდა ესროლათ. მერე დასხდნენ და მოემზადნენ სასროლად. მოიტანეს ერთი ქვა, მაგრამ კოპალამ სიმსუბუქის გამო დაიწუნა და უკან გადმოაგდო. მეორე ქვა მოიტანეს და ესეც ემსუბუქა. მერე ორივე დააკრეს ცომივით და დაამძიმეს. მოიტანეს და ეს უკვე კარგი სიმძიმისა იყო. დევები ერთმანეთს თვალს უკრავდნენ, კოპალას დასცინოდნენ: კოპალა რა არის და რა ქვას გაჰკრავსო. გაღმა კვირია 
+                        <button type="button" onclick="showWordPopover(this, 'ღვთისშვილი', 'ნახევრად ღმერთი')" class="vocab-word">ღვთისშვილი</button> 
+                        იყო დადარაჯებული კოპალას დასახმარებლად.
+                    </p>
+
+                    <p class="indent-6">
+                        პირველად დევმა გაისროლა ქვა, იფრინა ქვამ, გასცდა ციხეთგორს. მეორედ კოპალამ გაისროლა. დევის გასროლილ ქვამდე ვერც კი მიაწვდენდა, რომ კვირიას მათრახის წვერი არ წაეკრა გასროლილი ქვისთვის. ქვას მეტი სისწრაფე მიეცა და გადააჭარბა დევის გასროლილს. მერე ამბობდა კოპალა: კვირია რომ არ მომშველებოდა და ჩემი ნასროლი ქვა რომ არ 
+                        <button type="button" onclick="showWordPopover(this, 'გაემალებინა', 'სისწრაფე მიეცა')" class="vocab-word">გაემალებინა</button>, 
+                        ჩამოვრჩებოდიო.
+                    </p>
+
+                    <p class="indent-6">
+                        კოპალას დარჩა დევების ბინა ციხეთგორს, ასევე ტახტიც, რომელიც დევების ხელმწიფეს ჰქონდა.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Dedicated Interactive Vocabulary Card Box -->
+            <div class="bg-amberSoft/90 rounded-3xl p-6 sm:p-8 border-2 border-amber-300 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl bg-amber-500 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-sm">📚</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-amber-950">სიტყვათა ლექსიკონი</h3>
+                    </div>
+                    <span class="text-xs sm:text-sm font-bold text-amber-800 bg-amber-200/70 px-3 py-1 rounded-full self-start sm:self-auto">
+                        დააჭირე სიტყვას განმარტების სანახავად 👆
+                    </span>
+                </div>
+                
+                <div id="glossary-pills-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <!-- Glossary interactive cards rendered dynamically via JS -->
+                </div>
+
+                <!-- Next Step Callout -->
+                <div class="mt-6 pt-5 border-t border-amber-300/70 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-amber-950 font-semibold text-center sm:text-left">
+                        ყურადღებით წაიკითხე ტექსტი? ახლა შეამოწმე, რამდენად კარგად გაიგე!
+                    </p>
+                    <button onclick="switchTab('quiz')"
+                        class="w-full sm:w-auto px-6 py-3 bg-emeraldDeep hover:bg-emerald-800 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                        <span>ტესტზე გადასვლა</span>
+                        <span>➔</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: READING COMPREHENSION QUIZ (გაგება-გააზრების ტესტი)  -->
+        <!-- ========================================================= -->
+        <section id="section-quiz" class="tab-content hidden space-y-6">
+            
+            <!-- Quiz Header & Score Tracker -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-emerald-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-emeraldDeep">გაგება-გააზრების ტესტი</h2>
+                    <p class="text-slate-600 mt-1">აირჩიე სწორი პასუხი თითოეულ შეკითხვაზე (სულ 10 კითხვა)</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="bg-emeraldLight border-2 border-emerald-200 px-5 py-2.5 rounded-2xl text-center">
+                        <span class="block text-xs font-bold text-emerald-800 uppercase">შენი ქულა</span>
+                        <span id="quiz-score-display" class="text-2xl font-extrabold text-emeraldDeep">0 / 10</span>
+                    </div>
+                    <button onclick="resetQuiz()"
+                        class="px-4 py-3 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold rounded-2xl border border-amber-300 transition flex items-center gap-2 active:scale-95">
+                        <span>🔄</span>
+                        <span>თავიდან დაწყება</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Questions List Container -->
+            <div id="quiz-questions-container" class="space-y-5">
+                <!-- Questions will be dynamically rendered via JavaScript -->
+            </div>
+
+            <!-- Final Quiz Summary Banner (shown when all 7 questions are answered) -->
+            <div id="quiz-complete-banner" class="hidden bg-gradient-to-r from-emeraldDeep to-emerald-700 text-white rounded-3xl p-6 sm:p-8 shadow-xl text-center space-y-4">
+                <div class="text-5xl">🏆</div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold" id="quiz-final-title">ყოჩაღ! ტესტი დასრულებულია!</h3>
+                <p class="text-lg text-emerald-100" id="quiz-final-message"></p>
+                <div class="pt-2 flex flex-wrap justify-center gap-3">
+                    <button onclick="resetQuiz()" class="px-6 py-3 bg-white text-emeraldDeep font-extrabold rounded-xl shadow hover:bg-amber-50 transition">
+                        🔄 თავიდან გავლა
+                    </button>
+                    <button onclick="switchTab('sort')" class="px-6 py-3 bg-amber-400 text-emerald-950 font-extrabold rounded-xl shadow hover:bg-amber-300 transition">
+                        ⚖️ შემდეგი აქტივობა: მითი თუ ზღაპარი? ➔
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: MYTH VS FAIRY TALE GAME (მითი თუ ზღაპარი?)         -->
+        <!-- ========================================================= -->
+        <section id="section-sort" class="tab-content hidden space-y-6">
+            
+            <!-- Intro & Comparison Mini-Guide -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-amber-200">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase mb-2">
+                            შედარებითი აქტივობა • დაჯგუფება
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-emeraldDeep">მითი თუ ზღაპარი?</h2>
+                        <p class="text-slate-600 mt-1 text-base">
+                            დააკვირდი ბარათზე მოცემულ მახასიათებელს და გადაანაწილე შესაბამის სვეტში: <strong>მითია</strong> თუ <strong>ზღაპარი</strong>!
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <div class="bg-amber-50 border-2 border-amber-200 px-5 py-2.5 rounded-2xl text-center">
+                            <span class="block text-xs font-bold text-amber-800 uppercase">სწორი პასუხი</span>
+                            <span id="sort-score-display" class="text-2xl font-extrabold text-amber-700">0 / 8</span>
+                        </div>
+                        <button onclick="resetSortGame()"
+                            class="px-4 py-3 bg-emeraldLight hover:bg-emerald-200 text-emeraldDeep font-bold rounded-2xl border border-emerald-300 transition flex items-center gap-2 active:scale-95">
+                            <span>🔄</span>
+                            <span>თავიდან</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick 3-Point Comparison Reminder -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-5 text-sm">
+                    <div class="bg-parchment p-3.5 rounded-2xl border border-amber-200/80">
+                        <span class="font-extrabold text-emeraldDeep block mb-1">📍 დასაწყისი და ადგილი</span>
+                        <p class="text-slate-700"><strong>მითი:</strong> რეალური ადგილები (ხევსურეთი).<br><strong>ზღაპარი:</strong> <em>„იყო და არა იყო რა...“</em></p>
+                    </div>
+                    <div class="bg-parchment p-3.5 rounded-2xl border border-amber-200/80">
+                        <span class="font-extrabold text-emeraldDeep block mb-1">🦸 პერსონაჟები</span>
+                        <p class="text-slate-700"><strong>მითი:</strong> ღმერთები, ღვთისშვილები, გმირები.<br><strong>ზღაპარი:</strong> მოლაპარაკე ცხოველები, ჯადოქრები.</p>
+                    </div>
+                    <div class="bg-parchment p-3.5 rounded-2xl border border-amber-200/80">
+                        <span class="font-extrabold text-emeraldDeep block mb-1">🎯 დანიშნულება</span>
+                        <p class="text-slate-700"><strong>მითი:</strong> ხალხს სინამდვილედ სჯეროდა.<br><strong>ზღაპარი:</strong> გასართობად და ჭკუის სასწავლებლად.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Card Deck Area (Interactive Step-by-Step Card Sorter) -->
+            <div id="sort-active-deck" class="bg-gradient-to-br from-white to-parchment rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-emerald-200 text-center space-y-6 transition-all">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-500 uppercase tracking-wider">
+                    <span id="sort-progress-text" class="bg-slate-100 px-3 py-1 rounded-full text-slate-700">ბარათი 1 / 8</span>
+                    <span class="text-emeraldDeep">აირჩიე სწორი სვეტი 👇</span>
+                </div>
+
+                <!-- Current Characteristic Card -->
+                <div class="max-w-2xl mx-auto bg-white rounded-2xl p-6 sm:p-8 shadow-md border-2 border-amber-200/90 min-h-[130px] flex items-center justify-center">
+                    <p id="sort-current-text" class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                        <!-- Statement injected by JS -->
+                    </p>
+                </div>
+
+                <!-- Instant Feedback Box -->
+                <div id="sort-live-feedback" class="hidden max-w-2xl mx-auto p-4 rounded-2xl font-bold text-base transition-all"></div>
+
+                <!-- Two Big Interactive Classification Buttons -->
+                <div class="max-w-xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                    <button type="button" id="btn-choose-myth" onclick="classifyCurrentCard('myth')"
+                        class="py-4 px-6 rounded-2xl border-2 border-emerald-600 bg-emeraldDeep hover:bg-emerald-800 text-white font-extrabold text-lg sm:text-xl shadow-md transition-all flex items-center justify-center gap-3 active:scale-95">
+                        <span class="text-2xl">📜</span>
+                        <span>მითი</span>
+                    </button>
+                    <button type="button" id="btn-choose-fairytale" onclick="classifyCurrentCard('fairytale')"
+                        class="py-4 px-6 rounded-2xl border-2 border-amber-500 bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-lg sm:text-xl shadow-md transition-all flex items-center justify-center gap-3 active:scale-95">
+                        <span class="text-2xl">🧚</span>
+                        <span>ზღაპარი</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Completion Banner for Sorting Game -->
+            <div id="sort-complete-banner" class="hidden bg-gradient-to-r from-emeraldDeep to-emerald-700 text-white rounded-3xl p-6 sm:p-8 shadow-xl text-center space-y-3">
+                <div class="text-5xl">🏆</div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold">ყოჩაღ! ყველა ბარათი დაჯგუფებულია!</h3>
+                <p class="text-lg text-emerald-100" id="sort-final-message"></p>
+                <div class="pt-2">
+                    <button onclick="resetSortGame()" class="px-6 py-3 bg-amber-400 text-emerald-950 font-extrabold rounded-xl shadow hover:bg-amber-300 transition">
+                        🔄 თავიდან თამაში
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Sorted Comparison Columns (Builds up as students answer!) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Column 1: Myth -->
+                <div class="bg-emeraldLight/60 rounded-3xl p-5 sm:p-6 border-2 border-emerald-200 flex flex-col">
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-emerald-200">
+                        <h3 class="text-xl font-extrabold text-emeraldDeep flex items-center gap-2">
+                            <span class="text-2xl">📜</span>
+                            <span>მითის მახასიათებლები</span>
+                        </h3>
+                        <span id="myth-col-count" class="bg-emeraldDeep text-white text-xs font-extrabold px-2.5 py-1 rounded-full">0</span>
+                    </div>
+                    <ul id="myth-sorted-list" class="space-y-3 flex-grow min-h-[120px]">
+                        <li id="myth-empty-placeholder" class="text-sm text-emerald-800/60 italic text-center py-8">
+                            აქ შეგროვდება მითის მახასიათებლები...
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Fairy Tale -->
+                <div class="bg-amberSoft/60 rounded-3xl p-5 sm:p-6 border-2 border-amber-200 flex flex-col">
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-amber-200">
+                        <h3 class="text-xl font-extrabold text-amber-900 flex items-center gap-2">
+                            <span class="text-2xl">🧚</span>
+                            <span>ზღაპრის მახასიათებლები</span>
+                        </h3>
+                        <span id="fairytale-col-count" class="bg-amber-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full">0</span>
+                    </div>
+                    <ul id="fairytale-sorted-list" class="space-y-3 flex-grow min-h-[120px]">
+                        <li id="fairytale-empty-placeholder" class="text-sm text-amber-900/60 italic text-center py-8">
+                            აქ შეგროვდება ზღაპრის მახასიათებლები...
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-parchmentDark border-t border-amber-200/80 py-5 mt-10">
+        <div class="max-w-5xl mx-auto px-4 text-center text-sm text-slate-600">
+            <p class="font-semibold text-emeraldDeep">ქართული ენა და ლიტერატურა • IV კლასი</p>
+            <p class="text-xs mt-1">სასწავლო ინტერაქტიული რესურსი — მითი „კოპალა“</p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================
+        // 1. TAB NAVIGATION LOGIC
+        // ==========================================
+        function switchTab(tabName) {
+            const tabs = ['text', 'quiz', 'sort'];
+            
+            // Close any open vocabulary popover when switching tabs
+            closeVocabPopover();
+
+            tabs.forEach(tab => {
+                const sectionEl = document.getElementById(`section-${tab}`);
+                const btnEl = document.getElementById(`tab-btn-${tab}`);
+
+                if (tab === tabName) {
+                    sectionEl.classList.remove('hidden');
+                    btnEl.classList.remove('bg-emerald-800/70', 'text-emerald-100', 'hover:bg-emerald-700');
+                    btnEl.classList.add('bg-amber-400', 'text-emerald-950', 'shadow-md');
+                } else {
+                    sectionEl.classList.add('hidden');
+                    btnEl.classList.remove('bg-amber-400', 'text-emerald-950', 'shadow-md');
+                    btnEl.classList.add('bg-emerald-800/70', 'text-emerald-100', 'hover:bg-emerald-700');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 2. FONT SIZE ADJUSTER & INTERACTIVE VOCABULARY
+        // ==========================================
+        let currentFontSize = 18; // Default 18px (text-lg)
+        let activeWordBtn = null;
+
+        const glossaryItems = [
+            { word: "მუსრს ავლებდა", meaning: "ანადგურებდა, ამარცხებდა" },
+            { word: "დამბადებელი", meaning: "ღმერთი, სამყაროს შემქმნელი" },
+            { word: "ფალავნები", meaning: "ძლიერი მებრძოლები, გოლიათები" },
+            { word: "ბუკუნა (მწერი)", meaning: "პატარა, უმნიშვნელო არსება" },
+            { word: "კუნძი", meaning: "ხის მოჭრილი მსხვილი ნაწილი (აქ: რკინის მძიმე ნაჭერი)" },
+            { word: "ირემთკალო", meaning: "ადგილი ხევში" },
+            { word: "სიპი", meaning: "მაგარი, გლუვი ზედაპირის მქონე ქვები" },
+            { word: "ღვთისშვილი", meaning: "ნახევრად ღმერთი" },
+            { word: "გაემალებინა", meaning: "სისწრაფე მიეცა" }
+        ];
+
+        function renderGlossaryCards() {
+            const container = document.getElementById('glossary-pills-container');
+            if (!container) return;
+
+            container.innerHTML = glossaryItems.map((item, idx) => `
+                <button type="button" onclick="toggleGlossaryCard(${idx})" id="glossary-card-${idx}"
+                    class="text-left bg-white hover:bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 shadow-sm transition-all flex flex-col justify-between gap-2 group">
+                    <div class="flex items-center justify-between gap-2 w-full">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                            <span class="font-extrabold text-emeraldDeep text-base sm:text-lg">${item.word}</span>
+                        </div>
+                        <span id="glossary-badge-${idx}" class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-lg group-hover:bg-amber-200 transition">
+                            ნახვა
+                        </span>
+                    </div>
+                    <p id="glossary-meaning-${idx}" class="hidden text-slate-700 text-sm sm:text-base pl-5 pt-1 border-t border-amber-100 font-medium">
+                        ${item.meaning}
+                    </p>
+                </button>
+            `).join('');
+        }
+
+        function toggleGlossaryCard(idx) {
+            const meaningEl = document.getElementById(`glossary-meaning-${idx}`);
+            const badgeEl = document.getElementById(`glossary-badge-${idx}`);
+            const cardEl = document.getElementById(`glossary-card-${idx}`);
+            const isHidden = meaningEl.classList.contains('hidden');
+
+            if (isHidden) {
+                meaningEl.classList.remove('hidden');
+                badgeEl.textContent = 'დამალვა';
+                cardEl.classList.add('border-amber-500', 'bg-amber-50/70');
+            } else {
+                meaningEl.classList.add('hidden');
+                badgeEl.textContent = 'ნახვა';
+                cardEl.classList.remove('border-amber-500', 'bg-amber-50/70');
+            }
+        }
+
+        function changeFontSize(delta) {
+            const container = document.getElementById('story-text-container');
+            currentFontSize = Math.min(28, Math.max(15, currentFontSize + delta * 2));
+            container.style.fontSize = `${currentFontSize}px`;
+            closeVocabPopover();
+        }
+
+        function showWordPopover(btnElement, word, meaning) {
+            event.stopPropagation();
+
+            // Clear previous active highlight
+            if (activeWordBtn) {
+                activeWordBtn.classList.remove('active-word');
+            }
+
+            // If clicking the exact same open word, toggle it closed
+            const popover = document.getElementById('floating-vocab-popover');
+            if (activeWordBtn === btnElement && !popover.classList.contains('hidden')) {
+                closeVocabPopover();
+                return;
+            }
+
+            activeWordBtn = btnElement;
+            activeWordBtn.classList.add('active-word');
+
+            document.getElementById('popover-word-title').textContent = word;
+            document.getElementById('popover-word-meaning').textContent = meaning;
+
+            popover.classList.remove('hidden');
+            positionVocabPopover(btnElement, popover);
+        }
+
+        function positionVocabPopover(btnElement, popover) {
+            const rect = btnElement.getBoundingClientRect();
+            const popRect = popover.getBoundingClientRect();
+            const arrow = document.getElementById('popover-arrow');
+
+            const margin = 12;
+            let top = rect.bottom + 10;
+            let placeAbove = false;
+
+            // If not enough room below, place above the word
+            if (top + popRect.height > window.innerHeight - margin && rect.top - popRect.height - 10 > margin) {
+                top = rect.top - popRect.height - 10;
+                placeAbove = true;
+            }
+
+            // Center horizontally relative to clicked word, clamped inside viewport
+            let left = rect.left + (rect.width / 2) - (popRect.width / 2);
+            left = Math.max(margin, Math.min(window.innerWidth - popRect.width - margin, left));
+
+            popover.style.top = `${top}px`;
+            popover.style.left = `${left}px`;
+
+            // Align pointer arrow directly toward the clicked word
+            const wordCenter = rect.left + rect.width / 2;
+            const arrowLeft = Math.max(16, Math.min(popRect.width - 28, wordCenter - left - 7));
+            arrow.style.left = `${arrowLeft}px`;
+
+            if (placeAbove) {
+                arrow.classList.remove('-top-2', 'border-l-2', 'border-t-2');
+                arrow.classList.add('-bottom-2', 'border-r-2', 'border-b-2');
+            } else {
+                arrow.classList.remove('-bottom-2', 'border-r-2', 'border-b-2');
+                arrow.classList.add('-top-2', 'border-l-2', 'border-t-2');
+            }
+        }
+
+        function closeVocabPopover() {
+            const popover = document.getElementById('floating-vocab-popover');
+            if (popover) {
+                popover.classList.add('hidden');
+            }
+            if (activeWordBtn) {
+                activeWordBtn.classList.remove('active-word');
+                activeWordBtn = null;
+            }
+        }
+
+        // Close popover when clicking anywhere outside or scrolling/resizing
+        document.addEventListener('click', function (e) {
+            const popover = document.getElementById('floating-vocab-popover');
+            if (popover && !popover.classList.contains('hidden')) {
+                if (!popover.contains(e.target) && !e.target.classList.contains('vocab-word')) {
+                    closeVocabPopover();
+                }
+            }
+        });
+
+        window.addEventListener('scroll', closeVocabPopover, { passive: true });
+        window.addEventListener('resize', closeVocabPopover);
+
+        // ==========================================
+        // 3. READING COMPREHENSION QUIZ DATA & LOGIC
+        // ==========================================
+        const quizData = [
+            {
+                question: "1. რომელი კუთხის დამხმარე გმირი იყო კოპალა?",
+                options: [
+                    "ა) კახეთის",
+                    "ბ) ფშავ-ხევსურეთის",
+                    "გ) სვანეთის"
+                ],
+                correctIndex: 1,
+                explanation: "ტექსტის პირველივე წინადადებიდან ვიგებთ, რომ კოპალა ფშავ-ხევსურთა დამხმარე გმირი იყო."
+            },
+            {
+                question: "2. რას აკეთებდა კოპალა მშვიდობის დროს?",
+                options: [
+                    "ა) ნადირობდა და ბურთაობდა",
+                    "ბ) სასახლეებს აშენებდა და ვაჭრობდა",
+                    "გ) მხოლოდ ეძინა და ისვენებდა"
+                ],
+                correctIndex: 0,
+                explanation: "ტექსტის მიხედვით, მშვიდობიან დროს კოპალა ნადირობდა და ბურთაობდა, ხოლო განსაცდელისას დევებს ებრძოდა."
+            },
+            {
+                question: "3. რატომ უჭირდა პატარა გმირს დევებთან ცხოვრება?",
+                options: [
+                    "ა) ენატრებოდა ბურთაობა და ნადირობა",
+                    "ბ) აწვალებდნენ, მძიმე საქმეს აკეთებინებდნენ და უვარგის საჭმელს აძლევდნენ",
+                    "გ) დევების სასახლეში ძალიან ციოდა"
+                ],
+                correctIndex: 1,
+                explanation: "დევები პატარა კოპალას აწვალებდნენ, ამუშავებდნენ, ისეთ საქმეს აკეთებინებდნენ, რაც არ შეეძლო, და ადამიანისთვის უვარგის საჭმელს აძლევდნენ."
+            },
+            {
+                question: "4. რატომ ვერ ახერხებდა პატარა კოპალა დევებისგან გაპარვას?",
+                options: [
+                    "ა) დაბმული ჰყავდათ",
+                    "ბ) პატარა იყო და გზა არ იცოდა",
+                    "გ) დევების ეშინოდა"
+                ],
+                correctIndex: 1,
+                explanation: "პატარა კოპალამ ჯერ გზა არ იცოდა; მხოლოდ მას შემდეგ გაიპარა, რაც ცოტა მოიზარდა."
+            },
+            {
+                question: "5. ვინ შეიფარა კოპალა გაპარვის შემდეგ?",
+                options: [
+                    "ა) ბერებმა",
+                    "ბ) დევებმა",
+                    "გ) ფალავნებმა",
+                    "დ) კვირიამ"
+                ],
+                correctIndex: 0,
+                explanation: "სწორია! პატარა კოპალა დევებს გაეპარა და ბერებთან მივიდა, რომლებმაც იგი კარგად მიიღეს."
+            },
+            {
+                question: "6. პირველი გამოცდისას რა დაუდეს დევებმა კოპალას გასაპობად?",
+                options: [
+                    "ა) დიდი მუხის ხე",
+                    "ბ) რკინის კუნძი",
+                    "გ) უზარმაზარი ლოდი"
+                ],
+                correctIndex: 1,
+                explanation: "დევებმა ძალის გამოსაცდელად კოპალას რკინის კუნძი დაუდეს წინ, რომელიც გმირმა ცულით ორად გააპო."
+            },
+            {
+                question: "7. საიდან საით უნდა ესროლათ ქვები კოპალასა და დევებს?",
+                options: [
+                    "ა) ციხეთგორიდან ირემთკალოსკენ",
+                    "ბ) ირემთკალოდან ციხეთგორისკენ",
+                    "გ) მთიდან მდინარისკენ"
+                ],
+                correctIndex: 1,
+                explanation: "შეთანხმების მიხედვით, ქვები ირემთკალოდან ციხეთგორისკენ უნდა ესროლათ."
+            },
+            {
+                question: "8. ვინ დაეხმარა კოპალას ქვის სროლის შეჯიბრში და როგორ?",
+                options: [
+                    "ა) ბერებმა ლოცვით",
+                    "ბ) კვირია ღვთისშვილმა მათრახის წვერის წაკვრით",
+                    "გ) მუსამ და ბელელამ"
+                ],
+                correctIndex: 1,
+                explanation: "გაღმა დადარაჯებულმა კვირია ღვთისშვილმა კოპალას ნასროლ ქვას მათრახის წვერი წაჰკრა და სისწრაფე მისცა."
+            },
+            {
+                question: "9. კოპალამ აღიარა, რომ მისი გამარჯვება ნაწილობრივ კვირიას დამსახურებაც იყო. მისი რომელი თვისება ჩანს ამ საქციელში?",
+                options: [
+                    "ა) სამართლიანობა, თავმდაბლობა და მადლიერება",
+                    "ბ) სისუსტე და შიში",
+                    "გ) ტრაბახი და სიამაყე"
+                ],
+                correctIndex: 0,
+                explanation: "კოპალამ არ მიითვისა მთელი დიდება — მან გულწრფელად და სამართლიანად აღიარა მეგობრის დახმარება, რაც მის თავმდაბლობასა და მადლიერებაზე მეტყველებს."
+            },
+            {
+                question: "10. რას ნიშნავს სიტყვა „გაემალებინა“?",
+                options: [
+                    "ა) დაემალა",
+                    "ბ) სისწრაფე მიეცა",
+                    "გ) დაემძიმებინა"
+                ],
+                correctIndex: 1,
+                explanation: "ლექსიკონის მიხედვით, „გაემალებინა“ ნიშნავს სისწრაფის მიცემას (აჩქარებას)."
+            }
+        ];
+
+        let quizAnswered = new Array(quizData.length).fill(false);
+        let quizScore = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-questions-container');
+            container.innerHTML = '';
+
+            quizData.forEach((item, qIndex) => {
+                const card = document.createElement('div');
+                card.id = `quiz-card-${qIndex}`;
+                card.className = "bg-white rounded-3xl p-6 shadow-sm border-2 border-slate-100 transition-all";
+
+                let optionsHtml = item.options.map((opt, oIndex) => `
+                    <button type="button"
+                        id="q${qIndex}-opt${oIndex}"
+                        onclick="handleQuizAnswer(${qIndex}, ${oIndex})"
+                        class="w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-emeraldDeep hover:bg-emeraldLight/40 font-semibold text-base sm:text-lg text-slate-800 transition-all flex items-center justify-between gap-3">
+                        <span>${opt}</span>
+                        <span id="q${qIndex}-icon${oIndex}" class="text-xl"></span>
+                    </button>
+                `).join('');
+
+                card.innerHTML = `
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4">${item.question}</h3>
+                    <div class="space-y-3" id="q${qIndex}-options">
+                        ${optionsHtml}
+                    </div>
+                    <div id="q${qIndex}-feedback" class="hidden mt-4 p-3.5 rounded-xl font-bold text-base"></div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function handleQuizAnswer(qIndex, selectedOptionIndex) {
+            // Prevent re-answering the same question
+            if (quizAnswered[qIndex]) return;
+            quizAnswered[qIndex] = true;
+
+            const questionObj = quizData[qIndex];
+            const isCorrect = selectedOptionIndex === questionObj.correctIndex;
+            const feedbackEl = document.getElementById(`q${qIndex}-feedback`);
+            const cardEl = document.getElementById(`quiz-card-${qIndex}`);
+
+            // Disable all options for this question
+            questionObj.options.forEach((_, idx) => {
+                const btn = document.getElementById(`q${qIndex}-opt${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-emeraldDeep', 'hover:bg-emeraldLight/40');
+                btn.classList.add('cursor-default');
+            });
+
+            if (isCorrect) {
+                quizScore++;
+                const selectedBtn = document.getElementById(`q${qIndex}-opt${selectedOptionIndex}`);
+                selectedBtn.classList.remove('border-slate-200');
+                selectedBtn.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-950');
+                document.getElementById(`q${qIndex}-icon${selectedOptionIndex}`).textContent = '✅';
+
+                cardEl.classList.remove('border-slate-100');
+                cardEl.classList.add('border-emerald-300');
+
+                feedbackEl.className = "mt-4 p-3.5 rounded-xl font-bold text-base bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-start gap-2.5";
+                feedbackEl.innerHTML = `<span class="text-xl shrink-0">🎉</span> <span>ყოჩაღ! სწორია! ${questionObj.explanation}</span>`;
+            } else {
+                // Highlight wrong answer in red
+                const wrongBtn = document.getElementById(`q${qIndex}-opt${selectedOptionIndex}`);
+                wrongBtn.classList.remove('border-slate-200');
+                wrongBtn.classList.add('bg-red-100', 'border-red-500', 'text-red-950');
+                document.getElementById(`q${qIndex}-icon${selectedOptionIndex}`).textContent = '❌';
+
+                // Highlight right answer in green
+                const rightBtn = document.getElementById(`q${qIndex}-opt${questionObj.correctIndex}`);
+                rightBtn.classList.remove('border-slate-200');
+                rightBtn.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-950');
+                document.getElementById(`q${qIndex}-icon${questionObj.correctIndex}`).textContent = '✅';
+
+                cardEl.classList.remove('border-slate-100');
+                cardEl.classList.add('border-red-200');
+
+                feedbackEl.className = "mt-4 p-3.5 rounded-xl font-bold text-base bg-red-50 text-red-800 border border-red-200 flex items-start gap-2.5";
+                feedbackEl.innerHTML = `<span class="text-xl shrink-0">💡</span> <span>არაუშავს! სწორი პასუხი მწვანედ არის მონიშნული. ${questionObj.explanation}</span>`;
+            }
+
+            // Update Score Display
+            document.getElementById('quiz-score-display').textContent = `${quizScore} / ${quizData.length}`;
+
+            // Check if all questions are answered
+            if (quizAnswered.every(Boolean)) {
+                const banner = document.getElementById('quiz-complete-banner');
+                const finalMsg = document.getElementById('quiz-final-message');
+                finalMsg.textContent = `შენ დააგროვე ${quizScore} ქულა ${quizData.length}-დან!`;
+                banner.classList.remove('hidden');
+                banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function resetQuiz() {
+            quizAnswered = new Array(quizData.length).fill(false);
+            quizScore = 0;
+            document.getElementById('quiz-score-display').textContent = `0 / ${quizData.length}`;
+            document.getElementById('quiz-complete-banner').classList.add('hidden');
+            renderQuiz();
+        }
+
+        // ==========================================
+        // 4. MYTH VS FAIRY TALE SORTING GAME LOGIC
+        // ==========================================
+        const sortStatements = [
+            {
+                text: "ტექსტი იწყება სიტყვებით: „იყო და არა იყო რა...“",
+                answer: "fairytale",
+                explanation: "ზუსტად! ასე იწყება ზღაპრები, რომლებიც გამოგონილ ამბებს გვიყვებიან."
+            },
+            {
+                text: "ტექსტში გადმოცემულია ამბავი რეალურ ადგილზე (მაგ., ფშავ-ხევსურეთი, ციხეთგორი).",
+                answer: "myth",
+                explanation: "სწორია! მითის მოქმედება ხდება ნამდვილ, რეალურ ადგილებში."
+            },
+            {
+                text: "მთავარ გმირს ნახევრად ღმერთი — ღვთისშვილი ეხმარება.",
+                answer: "myth",
+                explanation: "ყოჩაღ! ღმერთები და ღვთისშვილები (მაგ., კვირია) მითის პერსონაჟები არიან."
+            },
+            {
+                text: "პერსონაჟები არიან მოლაპარაკე ცხოველები, ჯადოქრები და უფლისწულები.",
+                answer: "fairytale",
+                explanation: "სწორია! მოლაპარაკე ცხოველები და ჯადოქრები ზღაპრის გმირები არიან."
+            },
+            {
+                text: "ძველ ხალხს სჯეროდა, რომ ეს ამბავი სინამდვილედ მოხდა.",
+                answer: "myth",
+                explanation: "მართალია! უძველეს ადამიანებს მითი რეალურ ამბად მიაჩნდათ."
+            },
+            {
+                text: "მოქმედება ხდება გამოგონილ, ჯადოსნურ სამყაროში („ცხრა მთას იქით“).",
+                answer: "fairytale",
+                explanation: "სწორია! ზღაპრის ადგილი ყოველთვის გამოგონილი და ჯადოსნურია."
+            },
+            {
+                text: "ამბავი ხსნის, რატომ არის რეალურ ადგილზე (ირემთკალოზე) უზარმაზარი სიპი ქვები.",
+                answer: "myth",
+                explanation: "შესანიშნავია! მითი ხშირად ხსნის, როგორ გაჩნდა ბუნებაში ესა თუ ის ადგილი."
+            },
+            {
+                text: "იქმნებოდა გასართობად და ჭკუის სასწავლებლად.",
+                answer: "fairytale",
+                explanation: "ყოჩაღ! ზღაპრის მთავარი მიზანი გართობა და ჭკუის სწავლებაა."
+            }
+        ];
+
+        let currentSortIndex = 0;
+        let sortScore = 0;
+        let isProcessingCard = false;
+
+        function renderCurrentSortCard() {
+            const deckEl = document.getElementById('sort-active-deck');
+            const completeBanner = document.getElementById('sort-complete-banner');
+
+            if (currentSortIndex >= sortStatements.length) {
+                deckEl.classList.add('hidden');
+                completeBanner.classList.remove('hidden');
+                document.getElementById('sort-final-message').textContent =
+                    `შენ სწორად დააჯგუფე ${sortScore} ბარათი ${sortStatements.length}-დან! შეგიძლია გადახედო ქვემოთ შევსებულ შედარებით ცხრილს.`;
+                return;
+            }
+
+            deckEl.classList.remove('hidden');
+            completeBanner.classList.add('hidden');
+
+            const item = sortStatements[currentSortIndex];
+            document.getElementById('sort-progress-text').textContent = `ბარათი ${currentSortIndex + 1} / ${sortStatements.length}`;
+            document.getElementById('sort-current-text').textContent = `„${item.text}“`;
+
+            const feedbackEl = document.getElementById('sort-live-feedback');
+            feedbackEl.classList.add('hidden');
+
+            document.getElementById('btn-choose-myth').disabled = false;
+            document.getElementById('btn-choose-fairytale').disabled = false;
+            isProcessingCard = false;
+        }
+
+        function classifyCurrentCard(chosenCategory) {
+            if (isProcessingCard || currentSortIndex >= sortStatements.length) return;
+            isProcessingCard = true;
+
+            document.getElementById('btn-choose-myth').disabled = true;
+            document.getElementById('btn-choose-fairytale').disabled = true;
+
+            const item = sortStatements[currentSortIndex];
+            const isCorrect = chosenCategory === item.answer;
+            const feedbackEl = document.getElementById('sort-live-feedback');
+
+            if (isCorrect) {
+                sortScore++;
+                document.getElementById('sort-score-display').textContent = `${sortScore} / ${sortStatements.length}`;
+                feedbackEl.className = "max-w-2xl mx-auto p-4 rounded-2xl font-bold text-base bg-emerald-100 text-emerald-900 border-2 border-emerald-400";
+                feedbackEl.innerHTML = `✅ ${item.explanation}`;
+            } else {
+                const correctName = item.answer === 'myth' ? '📜 მითი' : '🧚 ზღაპარი';
+                feedbackEl.className = "max-w-2xl mx-auto p-4 rounded-2xl font-bold text-base bg-red-100 text-red-900 border-2 border-red-300";
+                feedbackEl.innerHTML = `❌ არაუშავს! სწორი პასუხია: <strong>${correctName}</strong>. ${item.explanation}`;
+            }
+            feedbackEl.classList.remove('hidden');
+
+            // Add the card into its correct sorted column below
+            addCardToSortedColumn(item, isCorrect);
+
+            // Move to the next card after a brief moment so students can read feedback
+            setTimeout(() => {
+                currentSortIndex++;
+                renderCurrentSortCard();
+            }, 1700);
+        }
+
+        function addCardToSortedColumn(item, wasCorrect) {
+            const isMyth = item.answer === 'myth';
+            const listEl = document.getElementById(isMyth ? 'myth-sorted-list' : 'fairytale-sorted-list');
+            const placeholderEl = document.getElementById(isMyth ? 'myth-empty-placeholder' : 'fairytale-empty-placeholder');
+            const countEl = document.getElementById(isMyth ? 'myth-col-count' : 'fairytale-col-count');
+
+            if (placeholderEl) {
+                placeholderEl.classList.add('hidden');
+            }
+
+            const li = document.createElement('li');
+            li.className = `p-3.5 rounded-2xl bg-white border-2 shadow-sm text-sm sm:text-base font-semibold text-slate-800 flex items-start gap-2.5 tab-content ${
+                isMyth ? 'border-emerald-300' : 'border-amber-300'
+            }`;
+            li.innerHTML = `
+                <span class="text-lg shrink-0">${wasCorrect ? '✅' : '💡'}</span>
+                <span>${item.text}</span>
+            `;
+            listEl.appendChild(li);
+
+            const currentCount = listEl.querySelectorAll('li:not(#myth-empty-placeholder):not(#fairytale-empty-placeholder)').length;
+            countEl.textContent = currentCount;
+        }
+
+        function resetSortGame() {
+            currentSortIndex = 0;
+            sortScore = 0;
+            isProcessingCard = false;
+            document.getElementById('sort-score-display').textContent = `0 / ${sortStatements.length}`;
+
+            // Reset both columns
+            document.getElementById('myth-sorted-list').innerHTML = `
+                <li id="myth-empty-placeholder" class="text-sm text-emerald-800/60 italic text-center py-8">
+                    აქ შეგროვდება მითის მახასიათებლები...
+                </li>
+            `;
+            document.getElementById('fairytale-sorted-list').innerHTML = `
+                <li id="fairytale-empty-placeholder" class="text-sm text-amber-900/60 italic text-center py-8">
+                    აქ შეგროვდება ზღაპრის მახასიათებლები...
+                </li>
+            `;
+            document.getElementById('myth-col-count').textContent = '0';
+            document.getElementById('fairytale-col-count').textContent = '0';
+
+            renderCurrentSortCard();
+        }
+
+        // Initialize components on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGlossaryCards();
+            renderQuiz();
+            renderCurrentSortCard();
+        });
+    </script>
+</body>
+</html>
